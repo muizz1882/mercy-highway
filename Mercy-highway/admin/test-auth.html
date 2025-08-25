@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Authentication Test</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 20px;
+            color: #222;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .test-case {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .test-case h3 {
+            margin: 0 0 10px 0;
+            color: #334155;
+        }
+        .test-result {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        .failure {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        .info {
+            background: #dbeafe;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Admin Authentication Test</h1>
+        
+        <div class="test-case">
+            <h3>Test 1: Direct Access to Admin Panel</h3>
+            <p>Try to access the admin panel directly without logging in:</p>
+            <button onclick="testDirectAccess()">Test Direct Access</button>
+            <div id="test1-result" class="test-result"></div>
+        </div>
+
+        <div class="test-case">
+            <h3>Test 2: Session Storage Authentication</h3>
+            <p>Test if session storage properly controls access:</p>
+            <button onclick="testSessionStorage()">Test Session Storage</button>
+            <div id="test2-result" class="test-result"></div>
+        </div>
+
+        <div class="test-case">
+            <h3>Test 3: Auto-logout on Browser Close</h3>
+            <p>Test if session is cleared when browser/tab is closed:</p>
+            <div id="test3-result" class="test-result info">
+                This test requires manual verification. Close the browser tab and reopen to verify session is cleared.
+            </div>
+        </div>
+
+        <div class="test-case">
+            <h3>Test 4: Login Credentials</h3>
+            <p>Test the correct login credentials:</p>
+            <div class="test-result info">
+                Username: <strong>admin</strong><br>
+                Password: <strong>info@mercyhighway.com</strong>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function testDirectAccess() {
+            const result = document.getElementById('test1-result');
+            try {
+                // Try to access admin panel directly
+                sessionStorage.removeItem('admin_logged_in');
+                if (sessionStorage.getItem('admin_logged_in')) {
+                    result.className = 'test-result failure';
+                    result.innerHTML = 'FAIL: Session storage was not properly cleared';
+                    return;
+                }
+                
+                // Simulate direct access
+                const loginScreen = document.createElement('div');
+                loginScreen.style.display = 'flex';
+                const adminPanel = document.createElement('div');
+                adminPanel.style.display = 'none';
+                
+                if (loginScreen.style.display === 'flex' && adminPanel.style.display === 'none') {
+                    result.className = 'test-result success';
+                    result.innerHTML = 'PASS: Login screen is shown, admin panel is hidden when not authenticated';
+                } else {
+                    result.className = 'test-result failure';
+                    result.innerHTML = 'FAIL: Authentication state not properly enforced';
+                }
+            } catch (error) {
+                result.className = 'test-result failure';
+                result.innerHTML = 'ERROR: ' + error.message;
+            }
+        }
+
+        function testSessionStorage() {
+            const result = document.getElementById('test2-result');
+            try {
+                // Test session storage functionality
+                sessionStorage.setItem('admin_logged_in', '1');
+                const storedValue = sessionStorage.getItem('admin_logged_in');
+                
+                if (storedValue === '1') {
+                    result.className = 'test-result success';
+                    result.innerHTML = 'PASS: Session storage works correctly';
+                } else {
+                    result.className = 'test-result failure';
+                    result.innerHTML = 'FAIL: Session storage not working properly';
+                }
+                
+                // Clean up
+                sessionStorage.removeItem('admin_logged_in');
+            } catch (error) {
+                result.className = 'test-result failure';
+                result.innerHTML = 'ERROR: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

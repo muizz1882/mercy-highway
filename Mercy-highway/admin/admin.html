@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Mercy Highway</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+    </button>
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen">
+        <form id="login-form" class="login-form" autocomplete="on">
+            <img src="../compressed/mercy-logo-removebg-preview.png" alt="Mercy Highway Logo" class="admin-logo">
+            <h2>Admin Login</h2>
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" id="admin-username" placeholder="Username" required autocomplete="username">
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="admin-password" placeholder="Password" required autocomplete="current-password">
+                <!-- Add a toggle button for password visibility -->
+                <button type="button" class="toggle-password" id="toggle-password">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+            <button type="submit">Login</button>
+            <div class="login-error" id="login-error"></div>
+        </form>
+    </div>
+    <!-- Admin Panel -->
+    <div id="admin-panel" class="admin-panel" style="display:none;">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="../compressed/mercy-logo-removebg-preview.png" alt="Logo" class="sidebar-logo">
+                <h1>Admin</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="sidebar-link active" data-section="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#" class="sidebar-link" data-section="bookings"><i class="fas fa-list"></i> Bookings</a></li>
+                    <li><a href="#" class="sidebar-link" data-section="seats"><i class="fas fa-chair"></i> Seat Control</a></li>
+                    <li><a href="#" class="sidebar-link" data-section="notifications"><i class="fas fa-envelope"></i> Notifications</a></li>
+                    <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="panel-section">
+                <h2>Dashboard</h2>
+                <div class="dashboard-cards">
+                    <div class="dashboard-card">
+                        <div class="card-title">Total Bookings</div>
+                        <div class="card-value" id="total-bookings">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-title">Seats Booked</div>
+                        <div class="card-value" id="seats-booked">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-title">Seats Available</div>
+                        <div class="card-value" id="seats-available">0</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <div class="card-title">Today's Bookings</div>
+                        <div class="card-value" id="todays-bookings">0</div>
+                    </div>
+                </div>
+            </section>
+            <!-- Booking Management Section -->
+            <section id="bookings-section" class="panel-section" style="display:none;">
+                <h2>Booking Management</h2>
+                <div class="bookings-table-container">
+                    <table class="bookings-table">
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Full Name</th>
+                                <th>CNIC</th>
+                                <th>Contact</th>
+                                <th>Pickup</th>
+                                <th>Drop</th>
+                                <th>Date</th>
+                                <th>Time Slot</th>
+                                <th>Seat</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookings-table-body">
+                            <!-- Booking rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            <!-- Seat Availability Control Section -->
+            <section id="seats-section" class="panel-section" style="display:none;">
+                <h2>Seat Availability Control</h2>
+                <div class="seat-map-admin" id="seat-map-admin">
+                    <!-- Seat map will be rendered here -->
+                </div>
+            </section>
+            <!-- Notifications & Mail Section -->
+            <section id="notifications-section" class="panel-section" style="display:none;">
+                <h2>Notifications & Mail</h2>
+                <form id="notification-form" class="notification-form">
+                    <input type="email" id="notify-email" placeholder="User Email" required>
+                    <textarea id="notify-message" placeholder="Type your message..." required></textarea>
+                    <button type="submit">Send Email</button>
+                </form>
+                <div id="notification-status"></div>
+
+                <!-- Company Mail Block -->
+                <div class="company-mail">
+                    <h3>Company Mail</h3>
+                    <p><strong>Recipient:</strong> <a href="mailto:info@mercyhighway.com" class="mailto-link">info@mercyhighway.com</a></p>
+                    <form id="company-mail-form" class="notification-form">
+                        <input type="text" id="company-subject" placeholder="Subject" required>
+                        <textarea id="company-message" placeholder="Type your message to company..." required></textarea>
+                        <button type="submit">Send to Company</button>
+                    </form>
+                    <div id="company-mail-status"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="admin.js"></script>
+    <!-- Live Chat Integration -->
+    <script type="text/javascript">
+        var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+        (function() {
+            var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+            s1.async=true;
+            s1.src='https://embed.tawk.to/YOUR_TAWK_ID/default'; // Remember to replace YOUR_TAWK_ID
+            s1.charset='UTF-8';
+            s1.setAttribute('crossorigin','*');
+            s0.parentNode.insertBefore(s1,s0);
+        })();
+    </script>
+</body>
+</html>

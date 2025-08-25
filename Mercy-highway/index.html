@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mercy Highway Car Company</title>
+    <!-- Link to Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Link to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="mercy-logo-removebg-preview.png" type="image/x-icon">
+    <!-- Link to your external CSS file -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="loading-screen">
+        <!-- Changed loading="lazy" to loading="eager" for immediate display of the loading logo -->
+        <img src="mercy-logo-removebg-preview.png" alt="Mercy Highway Logo" class="loading-logo" loading="eager">
+        <div class="loader"></div>
+        <span class="loading-text">Loading...</span>
+    </div>
+    <header>
+        <nav class="top-navbar">
+            <div class="navbar-container">
+                <div class="contact-info"><i class="fas fa-phone-alt"></i><span>UAN: +92 300 8651578</span></div>
+                <div class="news-ticker"><i class="fas fa-newspaper"></i><div class="ticker-wrap"><div class="ticker-move"><div class="ticker-item">Welcome to Mercy Highway Car Company!</div><div class="ticker-item">Enjoy your ride with Mercy Highway Car Company.</div><div class="ticker-item">Safe, reliable, and comfortable transportation.</div></div></div></div>
+                <div class="top-social-icons">
+                    <a href="https://www.facebook.com/share/p/1BUuoybTZr/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/mercy.highway/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </nav>
+        <nav class="main-navbar" id="main-navbar">
+            <div class="navbar-container">
+                <div class="logo"><a href="#"><img src="mercy-logo-removebg-preview.png" alt="Mercy Highway Logo"></a></div>
+                <div class="nav-links-wrapper" id="nav-links-wrapper">
+                    <button class="nav-close-btn" id="nav-close-btn"><i class="fas fa-times"></i></button>
+                    <a href="#journey-section" class="nav-item">JOURNEY</a>
+                    <a href="#pricing-section" class="nav-item">PRICING</a>
+                    <a href="#vehicle-showcase-section" class="nav-item">VEHICLE</a>
+                    <a href="#pickup-points-section" class="nav-item">PICKUP POINTS</a>
+                    <a href="#seat-booking-section" class="nav-item">SEAT STATUS</a>
+                    <a href="#services-section" class="nav-item">OUR SERVICES</a>
+                    <a href="#booking-form-section" class="nav-item cta-button">Book Now</a>
+                </div>
+                <div class="nav-right-section">
+                <button id="dark-mode-toggle" title="Toggle Dark Mode"><i class="fas fa-moon"></i></button>
+                    <a href="tel:042111007008" class="call-now-button"><i class="fas fa-phone-alt"></i><span>Call Now</span></a>
+                    <button class="hamburger-menu" id="hamburger-menu"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="slider-container">
+            <div class="slider">
+                <div class="slide active"><img src="banner0001.png" alt="Banner 1: Luxury Car Interior"></div>
+                <div class="slide"><img src="banner1.jpg" alt="Banner 3: Modern Car Dashboard"></div>
+                <div class="slide"><img src="banner4.png" alt="Banner 5: Open Road Journey"></div>
+            </div>
+            <button class="slider-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="slider-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+            <div class="dots-container"></div>
+        </section>
+
+        <section class="services-section" id="services-section">
+            <div class="section-container">
+                <h2 class="section-title">Our Services</h2>
+                <p class="section-subtitle">We are committed to providing safe, reliable, and comfortable transportation. Explore our core services designed to meet all your travel needs.</p>
+                <div class="services-container">
+                    <div class="service-box"><div class="service-icon-wrapper"><i class="fas fa-map-marker-alt"></i></div><h3 class="service-title">One-Way Pickup</h3><p class="service-description">Schedule a convenient, single-trip pickup from your location to your destination with our reliable and professional drivers.</p></div>
+                    <div class="service-box"><div class="service-icon-wrapper"><i class="fas fa-ticket-alt"></i></div><h3 class="service-title">Online Ticketing</h3><p class="service-description">Easily book your tickets in advance through our secure online portal. Choose your seats and pay with just a few clicks.</p></div>
+                    <div class="service-box"><div class="service-icon-wrapper"><i class="fas fa-clock"></i></div><h3 class="service-title">On-Time Departure</h3><p class="service-description">We value your time. Our services are punctual to ensure you reach your destination without any unnecessary delays.</p></div>
+                    <div class="service-box"><div class="service-icon-wrapper"><i class="fas fa-shield-alt"></i></div><h3 class="service-title">Secure Ride</h3><p class="service-description">Your safety is our priority. Our vehicles are well-maintained and our drivers are trained to provide you with a secure journey.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === MOVED SECTION: Seat Booking & Inquiry is now here === -->
+        <section class="seat-booking-section" id="seat-booking-section">
+            <div class="section-container">
+                <h2 class="section-title">Seat Booking & Inquiry</h2>
+                <p class="section-subtitle">Select an available seat directly from the map. Your choice will automatically update in the booking form.</p>
+                <div class="seat-booking-layout">
+                    <div class="seat-map-container">
+                        <div class="seat-map-legend">
+                            <div><span class="legend-box available"></span> Available</div>
+                            <div><span class="legend-box selected"></span> Selected</div>
+                            <div><span class="legend-box booked"></span> Booked</div>
+                        </div>
+                        <div class="seat-map">
+                            <div class="seat driver"><i class="fas fa-user-tie"></i> Driver</div>
+                            <div class="seat available" data-seat-id="1">Seat 1</div>
+                            <div class="seat available" data-seat-id="2">Seat 2</div>
+                            <div class="seat available" data-seat-id="3">Seat 3</div>
+                            <div class="seat available" data-seat-id="4">Seat 4</div>
+                            <div class="seat available" data-seat-id="5">Seat 5</div>
+                        </div>
+                    </div>
+                    <div class="seat-inquiry-container">
+                        <h3>Check Seat Status</h3>
+                        <p>Click the button below to see a detailed list of all seat statuses and booking details.</p>
+                        <button class="inquiry-btn" id="check-status-btn"><i class="fas fa-info-circle"></i> Check Seat Status</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="booking-section" id="booking-form-section">
+            <div class="section-container">
+                <div class="booking-form-container">
+                    <div class="form-header">
+                        <h2 class="section-title">Book Your Seat</h2>
+                        <p class="section-subtitle vehicle-info">Honda BRV (5 Seats Available)</p>
+                    </div>
+                    <form class="booking-form">
+                        <div class="form-group">
+                            <label for="full-name">Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="full-name" name="full-name" placeholder="Enter your full name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="cnic">CNIC Number <small>(Optional)</small></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-id-card input-icon"></i>
+                                <input type="text" id="cnic" name="cnic" placeholder="Enter 13-digit CNIC" maxlength="13">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contact-number">Contact Number <small>(Optional)</small></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-phone-alt input-icon"></i>
+                                <input type="tel" id="contact-number" name="contact-number" placeholder="Enter 11-digit Contact No." maxlength="11">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address <small>(Optional)</small></label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope input-icon"></i>
+                                <input type="email" id="email" name="email" placeholder="your.email@example.com">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="pickup-location">Pickup Location</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-map-marker-alt input-icon"></i>
+                                <select id="pickup-location" name="pickup-location" required>
+                                    <option value="" disabled selected>Select a city</option>
+                                    <option value="Lahore">Lahore</option>
+                                    <option value="Faisalabad">Faisalabad</option>
+                                    <option value="Islamabad">Islamabad</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dropoff-location">Drop-off Location</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-flag-checkered input-icon"></i>
+                                <select id="dropoff-location" name="dropoff-location" required>
+                                    <option value="" disabled selected>Select a city</option>
+                                    <option value="Lahore">Lahore</option>
+                                    <option value="Faisalabad">Faisalabad</option>
+                                    <option value="Islamabad">Islamabad</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-date">Booking Date</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-calendar-alt input-icon"></i>
+                                <input type="date" id="booking-date" name="booking-date" required>
+                                <!-- Removed calendar icon -->
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="time-slot">Preferred Time Slot</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-clock input-icon"></i>
+                                <select id="time-slot" name="time-slot" required>
+                                    <option value="" disabled selected>Select a time</option>
+                                    <option value="8am">8:00 AM</option>
+                                    <option value="9am">9:00 AM</option>
+                                    <option value="10am">10:00 AM</option>
+                                    <option value="12pm">12:00 PM</option>
+                                    <option value="2pm">2:00 PM</option>
+                                    <option value="4pm">4:00 PM</option>
+                                    <option value="6pm">6:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="seat-select">Select Seat</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-chair input-icon"></i>
+                                <select id="seat-select" name="seat-select" required>
+                                    <option value="" disabled selected>Choose your desired seat</option>
+                                    <option value="1">Seat 1</option>
+                                    <option value="2">Seat 2</option>
+                                    <option value="3">Seat 3</option>
+                                    <option value="4">Seat 4</option>
+                                    <option value="5">Seat 5</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group full-width" id="price-display-wrapper">
+                            <label>Ticket Price</label>
+                            <div class="ticket-price-display" id="ticket-price"></div>
+                        </div>
+                        <div class="form-submit">
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-check"></i> Confirm Booking
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- === Payment Information Section === -->
+        <section class="payment-section" id="payment-section">
+            <div class="section-container">
+                <h2 class="section-title">Payment Information</h2>
+                <p class="section-subtitle">Secure your booking by making payment to our official bank account. Please share the payment receipt after transfer.</p>
+                
+                <div class="payment-methods-container">
+                    <div class="payment-method-card">
+                        <div class="payment-icon-wrapper">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h3 class="payment-method-title">Bank Transfer</h3>
+                        <div class="bank-details">
+                            <div class="bank-detail-row">
+                                <span class="bank-label">Bank Name:</span>
+                                <span class="bank-value">Soneri Bank</span>
+                            </div>
+                            <div class="bank-detail-row">
+                                <span class="bank-label">Account Number:</span>
+                                <span class="bank-value">20015790807</span>
+                            </div>
+                            <!-- Moved this div to the end of the bank details -->
+                            <div class="bank-detail-row bank-detail-name">
+                                <span class="bank-label">Account Name:</span>
+                                <span class="bank-value">Mercy Highway Car Company</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <style>
+                    /* Your provided CSS for .bank-details-container and its children */
+                    .bank-details-container {
+                        font-family: Arial, sans-serif;
+                        border: 1px solid #ccc;
+                        padding: 15px;
+                        border-radius: 5px;
+                        max-width: 300px;
+                        margin: 20px;
+                        background-color: #f9f9f9;
+                    }
+
+                    .bank-detail-row {
+                        display: flex; /* Makes the label and value appear on the same line */
+                        justify-content: space-between; /* Pushes label to left, value to right */
+                        margin-bottom: 8px; /* Adds space between rows */
+                        line-height: 1.5;
+                    }
+
+                    .bank-label {
+                        font-weight: bold;
+                        color: #333;
+                        margin-right: 10px; /* Space between label and value if not using space-between */
+                        min-width: 120px; /* Ensures labels align if they have different lengths */
+                    }
+
+                    .bank-value {
+                        color: #555;
+                        text-align: right; /* Aligns the value to the right */
+                        flex-grow: 1; /* Allows the value to take up remaining space */
+                    }
+
+                    /* Specific styling for the Account Name if needed, though 'bank-detail-row' already handles it */
+                    .bank-detail-name .bank-value {
+                        /* You can add specific styles here if the account name needs to stand out */
+                        font-weight: bold;
+                        color:  #555; /* Example: a different color for the account name */
+                    }
+                </style>
+                <div class="payment-instructions">
+                    <h4>Payment Instructions:</h4>
+                    <ol class="instructions-list">
+                        <li>Make payment to the above account using your preferred method</li>
+                        <li>Take screenshot or photo of the payment receipt</li>
+                        <li>WhatsApp the receipt to <a href="https://wa.me/923008651578" target="_blank">0300-8651578</a></li>
+                        <li>Include your name and booking details in the message</li>
+                        <li>Your booking will be confirmed within 1 hour of payment verification</li>
+                    </ol>
+                </div>
+
+                <div class="payment-confirmation">
+                    <div class="confirmation-box">
+                        <i class="fas fa-check-circle confirmation-icon"></i>
+                        <h4>Payment Confirmed?</h4>
+                        <p>Share your receipt on WhatsApp for instant confirmation</p>
+                        <a href="https://wa.me/923008651578?text=Hello%20Mercy%20Highway%2C%20I%20have%20made%20payment%20for%20my%20booking.%20Here%20is%20my%20receipt%3A" 
+                           class="whatsapp-confirm-btn" target="_blank">
+                            <i class="fab fa-whatsapp"></i> Share Receipt on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="journey-section" id="journey-section">
+            <div class="section-container">
+                <h2 class="section-title">Our Popular Journeys</h2>
+                <p class="section-subtitle">Travel between Pakistan's major cities with comfort and reliability. Check out our most popular routes.</p>
+                <div class="journey-cards-container">
+                    <div class="journey-card"><img src="faisal-masjid.webp" alt="Faisal Mosque in Islamabad" class="journey-card-image"><div class="journey-card-content"><h3 class="journey-title">Lahore to Islamabad</h3><p class="journey-description">Experience a smooth ride on the motorway from the heart of Punjab to the capital city.</p><ul class="journey-features"><li><i class="fas fa-clock"></i> <strong>Duration:</strong> 4.5 Hours</li><li><i class="fas fa-money-bill-wave"></i> <strong>Fare:</strong> Rs. 3,600</li></ul><a href="#booking-form-section" class="journey-book-btn">Book Your Seat</a></div></div>
+                    <div class="journey-card"><img src="clocktower.jpg" alt="Clock Tower in Faisalabad" class="journey-card-image"><div class="journey-card-content"><h3 class="journey-title">Lahore to Faisalabad</h3><p class="journey-description">A quick and comfortable trip from Lahore to the industrial hub of Faisalabad.</p><ul class="journey-features"><li><i class="fas fa-clock"></i> <strong>Duration:</strong> 2.5 Hours</li><li><i class="fas fa-money-bill-wave"></i> <strong>Fare:</strong> Rs. 1,800</li></ul><a href="#booking-form-section" class="journey-book-btn">Book Your Seat</a></div></div>
+                    <div class="journey-card"><img src="minar.jpg" alt="Minar-e-Pakistan in Lahore" class="journey-card-image"><div class="journey-card-content"><h3 class="journey-title">Islamabad to Lahore</h3><p class="journey-description">Travel back to the cultural capital, Lahore, enjoying scenic views along the way.</p><ul class="journey-features"><li><i class="fas fa-clock"></i> <strong>Duration:</strong> 4.5 Hours</li><li><i class="fas fa-money-bill-wave"></i> <strong>Fare:</strong> Rs. 3,600</li></ul><a href="#booking-form-section" class="journey-book-btn">Book Your Seat</a></div></div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="pricing-section" id="pricing-section">
+            <div class="section-container">
+                <h2 class="section-title">Ticket Prices</h2>
+                <p class="section-subtitle">We offer competitive and transparent pricing for our one-way pickup services on all major routes.</p>
+                <div class="pricing-table-container">
+                    <table class="pricing-table">
+                        <thead><tr><th><i class="fas fa-route"></i> Route</th><th><i class="fas fa-car"></i> Vehicle</th><th><i class="fas fa-money-bill-wave"></i> One-Way Fare</th></tr></thead>
+                        <tbody>
+                            <tr><td>Lahore &mdash; Faisalabad</td><td>Honda BRV</td><td>Rs. 1,800</td></tr>
+                            <tr><td>Faisalabad &mdash; Lahore</td><td>Honda BRV</td><td>Rs. 1,800</td></tr>
+                            <tr><td>Lahore &mdash; Islamabad</td><td>Honda BRV</td><td>Rs. 3,600</td></tr>
+                            <tr><td>Islamabad &mdash; Lahore</td><td>Honda BRV</td><td>Rs. 3,600</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="vehicle-showcase-section" id="vehicle-showcase-section">
+            <div class="section-container">
+                <h2 class="section-title">Our Featured Vehicle</h2>
+                <p class="section-subtitle">Travel in style and comfort with our premier choice, the Honda BRV.</p>
+                <div class="vehicle-showcase-layout">
+                    <div class="vehicle-image-container left"><img src="brv-removebg-preview.png" alt="Black Honda BRV" class="vehicle-image"></div>
+                    <div class="vehicle-details">
+                        <h3>Honda BRV</h3>
+                        <p>The perfect blend of a bold SUV look and a spacious, comfortable interior. The Honda BRV is designed to make every journey a memorable one.</p>
+                        <ul class="vehicle-features-list">
+                            <li><i class="fas fa-users"></i> 5-Seater Capacity</li>
+                            <li><i class="fas fa-snowflake"></i> Air Conditioned</li>
+                            <li><i class="fas fa-road"></i> Smooth & Stable Ride</li>
+                        </ul>
+                    </div>
+                    <div class="vehicle-image-container right"><img src="brv-white-removebg-preview.png" alt="White Honda BRV" class="vehicle-image"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pickup-points-section" id="pickup-points-section">
+            <div class="section-container">
+                <h2 class="section-title">Our Pickup Points</h2>
+                <p class="section-subtitle">Find our convenient and easily accessible pickup locations in your city.</p>
+                <div class="pickup-points-container">
+                    <div class="pickup-point-box"><div class="pickup-point-icon"><i class="fas fa-map-pin"></i></div><h3 class="pickup-point-title">Lahore</h3><p class="pickup-point-address">Gulberg Main market, Zam Zam Tower, Near MCB bank</p></div>
+                    <div class="pickup-point-box"><div class="pickup-point-icon"><i class="fas fa-map-pin"></i></div><h3 class="pickup-point-title">Faisalabad</h3><p class="pickup-point-address">Madina Town, near Faizan e madina Town</p></div>
+                    <div class="pickup-point-box"><div class="pickup-point-icon"><i class="fas fa-map-pin"></i></div><h3 class="pickup-point-title">Islamabad</h3><p class="pickup-point-address">I-8 Markaz</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="road-route-section" id="road-route-section">
+            <div class="section-container">
+                <h2 class="section-title">Lahore to Faisalabad Route Map</h2>
+                <p class="section-subtitle">Follow our detailed journey from the heart of Lahore to the center of Faisalabad.</p>
+                <div class="route-timeline">
+                    <div class="timeline-item"><div class="timeline-icon start"><i class="fas fa-flag"></i></div><div class="timeline-content"><h4>Start: Lahore</h4><p>Gulberg Main Market</p></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Kalma Chowk</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Barket Market</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Jinnah Hospital</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Canal Road</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-road"></i></div><div class="timeline-content"><h4>Motorway M-3</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Sheikhupura Interchange</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-road"></i></div><div class="timeline-content"><h4>GT Road</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Gut Wala</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Canal Expressway</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Abdullahpur</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Faisal Hospital</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Peoples Colony</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon"><i class="fas fa-map-marker-alt"></i></div><div class="timeline-content"><h4>Haryaan Wala Chowk</h4></div></div>
+                    <div class="timeline-item"><div class="timeline-icon end"><i class="fas fa-flag-checkered"></i></div><div class="timeline-content"><h4>End: Faisalabad</h4><p>Madina Town</p></div></div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="visit-us-section" id="visit-us-section">
+            <div class="section-container">
+                <h2 class="section-title">Visit Our Head Office</h2>
+                <p class="section-subtitle">We're always happy to welcome you. Find us at our central location in Lahore.</p>
+                <div class="visit-us-layout">
+                    <div class="visit-us-details">
+                        <h3><i class="fas fa-building"></i> Our Location</h3>
+                        <p class="address-line">
+                            <strong>Lahore Head Office:</strong><br>
+                            Gulberg, Zam Zam Tower, 4th Floor<br>
+                            Main Market, Near MCB Bank
+                        </p>
+                        
+                        <p class="contact-line">
+                            <i class="fas fa-phone-alt"></i>
+                            <a href="tel:03008651578">03008651578</a>
+                        </p>
+                        
+                        <div class="social-links">
+                            <strong><i class="fas fa-hashtag"></i> Follow Us:</strong>
+                            <a href="https://www.facebook.com/share/p/1BUuoybTZr/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/mercy.highway/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        </div>
+
+                        <a href="https://maps.app.goo.gl/vjW1tXw9w8wXh3tF6" target="_blank" class="directions-btn">
+                            Get Directions
+                        </a>
+                    </div>
+                    <div class="visit-us-map">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.0079336591366!2d74.34486257433937!3d31.523942046967825!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190521d92102d5%3A0xa290531533727e0d!2sZam%20Zam%20Tower!5e0!3m2!1sen!2s!4v1755685053065!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-column about">
+                    <img src="mercy-logo-removebg-preview.png" alt="Mercy Highway Logo" class="footer-logo">
+                    <p>Your trusted partner for safe, reliable, and comfortable journeys across Pakistan. Experience premium service with every ride.</p>
+                    <div class="footer-social-links">
+                        <a href="https://www.facebook.com/share/p/1BUuoybTZr/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/mercy.highway/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-column links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#journey-section">Journey</a></li>
+                        <li><a href="#pricing-section">Pricing</a></li>
+                        <li><a href="#vehicle-showcase-section">Vehicle</a></li>
+                        <li><a href="#services-section">Our Services</a></li>
+                        <li><a href="#booking-form-section">Book Now</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column services-links">
+                    <h4>Our Services</h4>
+                    <ul>
+                        <li><a href="#">One-Way Pickup</a></li>
+                        <li><a href="#">Online Ticketing</a></li>
+                        <li><a href="#">On-Time Departure</a></li>
+                        <li><a href="#">Secure Ride</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column contact">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i><span>Gulberg, Zam Zam Tower,Lahore</span></li>
+                        <li><i class="fas fa-mobile-alt"></i><span>Mobile: +92 300 8651578</span></li>
+                        <li><i class="fas fa-envelope"></i><span>info@mercyhighway.com</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Mercy Highway Car Company. All Rights Reserved.</p>
+            <p>Designed & Developed by<a href="https://cloudora-agency.vercel.app/" style="text-decoration: none; color: white;"> Cloudora</a></p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top-btn" title="Go to top"><i class="fas fa-arrow-up"></i></button>
+    <a href="https://wa.me/923008651578?text=Hello%20Mercy%20Highway%20Car%20Company%2C%20I%27d%20like%20to%20book%20a%20seat." id="whatsapp-chat-btn" target="_blank" rel="noopener" title="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+    <div class="popup-container" id="confirmation-popup">
+        <div class="popup-overlay"></div>
+        <div class="popup-content">
+            <button class="popup-close-btn" id="popup-close">&times;</button>
+            <div class="popup-icon"><i class="fas fa-check-circle"></i></div>
+            <h2 class="popup-title">Booking Confirmed!</h2>
+            <p class="popup-message">Thank you. Your seat has been successfully booked.</p>
+        </div>
+    </div>
+
+    <div class="popup-container" id="inquiry-popup">
+        <div class="popup-overlay"></div>
+        <div class="popup-content">
+            <button class="popup-close-btn" id="inquiry-close">&times;</button>
+            <h2 class="popup-title">Seat Status Details</h2>
+            <ul class="inquiry-list" id="inquiry-list-content"></ul>
+        </div>
+    </div>
+    <!-- Link to your external JavaScript file -->
+    <script src="script.js"></script>
+</body>
+
+</html>
